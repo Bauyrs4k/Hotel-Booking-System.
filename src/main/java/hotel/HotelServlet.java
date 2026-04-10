@@ -106,7 +106,7 @@ public class HotelServlet extends HttpServlet {
         out.println(header("Все бронирования"));
 
         out.println("<div class='container'>");
-        out.println("<h1>📋 Все бронирования</h1>");
+        out.println("<h1> Все бронирования</h1>");
         out.println("<a href='" + req.getContextPath() + "/'>Главная</a><br><br>");
 
         // Таблица бронирований

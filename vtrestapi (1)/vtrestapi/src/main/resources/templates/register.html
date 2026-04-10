@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account | Hotel Booking</title>
+    <style>
+        :root { --card:rgba(255,252,247,.92); --line:rgba(82,63,52,.18); --text:#2c1810; --muted:#6b5b52; --accent:#9a3412; --accent-soft:#fed7aa; --danger:#b91c1c; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 18px; color:var(--text); font-family:Georgia,"Times New Roman",serif; background:radial-gradient(circle at top left, rgba(234,179,8,.22), transparent 22%), radial-gradient(circle at bottom right, rgba(154,52,18,.18), transparent 20%), linear-gradient(135deg,#f8f3eb 0%,#efe4d2 50%,#e8dcc9 100%); }
+        .layout { width:min(1080px,100%); display:grid; grid-template-columns:.95fr 1.05fr; border-radius:30px; overflow:hidden; box-shadow:0 30px 80px rgba(67,46,24,.18); background:rgba(255,248,240,.55); border:1px solid rgba(154,52,18,.12); }
+        .visual { min-height:720px; padding:44px; color:#fff7ed; background:linear-gradient(180deg, rgba(67,20,7,.2), rgba(67,20,7,.68)), url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80") center/cover; display:flex; flex-direction:column; justify-content:space-between; }
+        .badge { align-self:flex-start; padding:10px 14px; border-radius:999px; border:1px solid rgba(255,247,237,.28); background:rgba(255,247,237,.1); font:600 12px/1 Arial,sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+        .visual h1 { margin:16px 0; font-size:clamp(42px,6vw,72px); line-height:.95; font-weight:600; }
+        .visual p { max-width:430px; color:rgba(255,247,237,.86); font:400 18px/1.7 Arial,sans-serif; }
+        .notes { display:grid; gap:12px; }
+        .note { padding:16px 18px; border-radius:18px; background:rgba(255,247,237,.1); border:1px solid rgba(255,247,237,.14); font:400 14px/1.6 Arial,sans-serif; }
+        .form-wrap { padding:52px 42px; background:var(--card); }
+        .form-wrap h2 { margin:0 0 10px; font-size:36px; }
+        .sub { margin:0 0 24px; color:var(--muted); font:400 15px/1.7 Arial,sans-serif; }
+        .error { margin-bottom:14px; padding:14px 16px; border-radius:16px; color:var(--danger); background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.18); font:600 14px/1.5 Arial,sans-serif; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .field { margin-bottom:16px; }
+        .full { grid-column:1 / -1; }
+        label { display:block; margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font:700 12px/1.4 Arial,sans-serif; }
+        input { width:100%; padding:15px 16px; border-radius:16px; border:1px solid var(--line); background:#fffaf5; color:var(--text); font:400 15px/1.5 Arial,sans-serif; }
+        .actions { display:flex; gap:14px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+        button { padding:16px 22px; min-width:220px; border:0; border-radius:18px; background:linear-gradient(135deg,var(--accent),#c2410c); color:#fff; font:700 14px/1 Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+        a { color:var(--accent); text-decoration:none; font:700 14px/1.5 Arial,sans-serif; }
+        .footer-note { margin-top:28px; padding:16px 18px; border-radius:18px; background:var(--accent-soft); color:#7c2d12; font:600 14px/1.6 Arial,sans-serif; }
+        @media (max-width:920px) { .layout { grid-template-columns:1fr; } .visual { min-height:360px; padding:32px 24px; } .form-wrap { padding:34px 22px; } .grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <section class="visual">
+        <div>
+            <div class="badge">Private Arrival Club</div>
+            <h1>Build a guest profile that feels premium.</h1>
+            <p>Register once, confirm your email code, and keep every booking inside one cleaner, more professional workspace.</p>
+        </div>
+        <div class="notes">
+            <div class="note">Priority booking flow for verified guests.</div>
+            <div class="note">Arrival time planning, room category selection and admin-managed users already connected.</div>
+            <div class="note">Email code verification protects access without making the flow heavy.</div>
+        </div>
+    </section>
+    <section class="form-wrap">
+        <h2>Create Account</h2>
+        <p class="sub">Add your login, personal email and password. After registration we send a code to your mailbox.</p>
+        <form method="post" action="register">
+            <p th:if="${error}" th:text="${error}" class="error"></p>
+            <div class="grid">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" placeholder="guest_name" required/>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="guest@example.com" required/>
+                </div>
+                <div class="field full">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Create a secure password" required/>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit">Create And Send Code</button>
+                <a href="login">I already have an account</a>
+            </div>
+        </form>
+        <div class="footer-note">After registration you will move to a verification page where you can enter the code from your email.</div>
+    </section>
+</div>
+</body>
+</html>
