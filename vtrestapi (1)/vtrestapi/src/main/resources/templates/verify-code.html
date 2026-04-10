@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Code Verification</title>
+    <style>
+        :root { --card:rgba(255,255,255,.95); --ink:#182230; --muted:#667085; --accent:#0f766e; --accent-soft:#ccfbf1; --danger:#dc2626; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; font-family:Georgia,"Times New Roman",serif; background:radial-gradient(circle at top right, rgba(15,118,110,.18), transparent 22%), radial-gradient(circle at left center, rgba(14,165,233,.18), transparent 18%), linear-gradient(145deg,#0b1120 0%,#101828 50%,#172554 100%); }
+        .card { width:min(560px,100%); padding:44px 38px; border-radius:30px; background:var(--card); box-shadow:0 32px 80px rgba(8,15,28,.42); }
+        .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.18em; font:700 12px/1 Arial,sans-serif; }
+        h2 { margin:16px 0 12px; font-size:40px; color:var(--ink); line-height:.98; }
+        .hint { margin:0 0 22px; color:var(--muted); font:400 15px/1.7 Arial,sans-serif; }
+        .email-chip { display:inline-block; margin-bottom:20px; padding:10px 14px; border-radius:999px; background:var(--accent-soft); color:#115e59; font:700 13px/1 Arial,sans-serif; }
+        .error { margin-bottom:14px; padding:14px 16px; border-radius:14px; background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.18); color:var(--danger); font:700 14px/1.5 Arial,sans-serif; }
+        label { display:block; margin-bottom:8px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font:700 12px/1 Arial,sans-serif; }
+        input { width:100%; padding:18px 20px; border-radius:18px; border:1px solid rgba(148,163,184,.28); background:#f8fafc; color:var(--ink); font:700 32px/1.1 "Courier New",monospace; letter-spacing:.28em; text-align:center; }
+        button { width:100%; margin-top:18px; padding:16px 18px; border:0; border-radius:18px; background:linear-gradient(135deg,var(--accent),#0ea5a4); color:#fff; font:700 14px/1 Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; }
+        .support { margin-top:18px; color:var(--muted); font:400 14px/1.7 Arial,sans-serif; }
+        .support a { color:var(--accent); text-decoration:none; font-weight:700; }
+    </style>
+</head>
+<body>
+<section class="card">
+    <div class="eyebrow">Verification Desk</div>
+    <h2>Enter your email code</h2>
+    <p class="hint">We sent a 6-digit code to the email below. Enter it to unlock your account and continue to the booking panel.</p>
+    <div class="email-chip" th:text="${email}"></div>
+    <form method="post" th:action="@{/register/verify}">
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+        <input type="hidden" name="email" th:value="${email}"/>
+        <label for="code">Verification Code</label>
+        <input id="code" name="code" placeholder="000000" maxlength="6" required/>
+        <button type="submit">Verify Account</button>
+    </form>
+    <p class="support">If the code did not arrive, return to <a href="/vtrestapi_war_exploded/register">registration</a> and request a new one.</p>
+</section>
+</body>
+</html>
