@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Email Code Verification</title>
@@ -25,15 +25,25 @@
     <div class="eyebrow">Verification Desk</div>
     <h2>Enter your email code</h2>
     <p class="hint">We sent a 6-digit code to the email below. Enter it to unlock your account and continue to the booking panel.</p>
+
     <div class="email-chip" th:text="${email}"></div>
+
     <form method="post" th:action="@{/register/verify}">
         <p th:if="${error}" th:text="${error}" class="error"></p>
+
         <input type="hidden" name="email" th:value="${email}"/>
+
         <label for="code">Verification Code</label>
         <input id="code" name="code" placeholder="000000" maxlength="6" required/>
+
         <button type="submit">Verify Account</button>
     </form>
-    <p class="support">If the code did not arrive, return to <a href="/vtrestapi_war_exploded/register">registration</a> and request a new one.</p>
+
+    <p class="support">
+        If the code did not arrive, return to
+        <a href="/vtrestapi_war_exploded/register">registration</a>
+        and request a new one.
+    </p>
 </section>
 </body>
 </html>
